@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강해설교 코치 스킬 설치와 사용법 | 목회 AI 연구소</title>
+<meta name="description" content="소크라테스식 강해설교 코치(클로드·제미나이)와 강해설교 연구·목양 코치(ChatGPT·코덱스) 스킬의 설치와 사용법, ZIP 내려받기.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/config.js"></script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="../index.html"><img src="../assets/logo.png" alt=""><span>목회 AI 연구소 · 12월 파트너</span></a>
+<nav class="nav-links" aria-label="주요 메뉴"><a href="../index.html#letter">인사말</a><a href="../index.html#magazine">월간지</a><a href="../index.html#book">책</a><a href="../index.html#skill">스킬</a><a href="../index.html#briefing">AI 브리핑</a><a class="nav-cta" href="https://open.kakao.com/o/smi51Hqi" target="_blank" rel="noopener noreferrer">문의하기</a></nav>
+</div></header>
+<main>
+<section class="first sub-hero"><div class="wrap">
+  <p class="eyebrow">December Skill</p>
+  <h1>강해설교 코치 스킬<br>설치와 사용법</h1>
+  <p>설교를 대신 써 주는 AI가 아니라, 본문을 깊이 읽고 사람에게 닿는 설교를 준비하도록 돕는 코치입니다. 쓰는 AI에 맞춰 세 가지 파일을 준비했습니다.</p>
+  <div class="actions" style="margin-top:26px"><a class="btn btn-grad" href="#download">ZIP 내려받기</a><a class="btn btn-line" href="#pick">내게 맞는 버전 고르기</a><a class="btn btn-line" href="../index.html#skill">← 파트너 레터로</a></div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <div class="head"><p class="eyebrow">What is a skill</p><h2>스킬이 무엇인가요?</h2><p>스킬은 폴더 하나입니다. 안에 <code>SKILL.md</code>(작업 순서를 적은 설명서)와 참고 자료가 들어 있고, AI가 필요할 때 이 파일을 읽고 그 순서대로 일합니다. 매번 긴 지시문을 붙여 넣지 않아도 같은 방식으로 일하게 만드는 것이 장점입니다.</p></div>
+  <div class="cards3">
+    <div class="card"><span class="no">SKILL.md</span><h3>코칭 순서</h3><p>언제 쓰는 스킬인지, 어떤 순서로 묻고 점검할지, 무엇을 하지 말아야 하는지를 적습니다.</p></div>
+    <div class="card"><span class="no">references/</span><h3>점수 기준과 참고 자료</h3><p>단계별 채점 기준(루브릭), 본문·장르 검토, 목양 검토 같은 참고 문서가 들어 있습니다.</p></div>
+    <div class="card"><span class="no">assets/ · scripts/</span><h3>결과물 도구</h3><p>강단용 대시보드 HTML 틀, 옵시디언 노트를 만드는 스크립트처럼 결과물을 만드는 도구가 들어 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section id="pick"><div class="wrap">
+  <div class="head"><p class="eyebrow">Which one</p><h2>어떤 코치가 필요하세요?</h2><p>두 스킬은 같은 설교를 다른 방식으로 돕습니다. 하나만 골라 이번 주 설교에 써 보세요.</p></div>
+  <table class="cmp">
+    <thead><tr><th></th><th>소크라테스식 강해설교 코치</th><th>강해설교 연구·목양 코치</th></tr></thead>
+    <tbody>
+      <tr><td>쓰는 AI</td><td>클로드, 제미나이</td><td>ChatGPT, 코덱스</td></tr>
+      <tr><td>일하는 방식</td><td>답을 주지 않고 질문 하나씩 던집니다. 단계마다 85점을 넘어야 다음으로 갑니다.</td><td>AI가 본문 구조와 해석 근거를 먼저 조사하고, 목회자의 판단이 필요한 지점만 한 번에 한 가지 묻습니다.</td></tr>
+      <tr><td>잘 맞는 때</td><td>본문 주해와 Big Idea를 내 힘으로 세우고 싶을 때, 설교학 훈련</td><td>시간이 부족할 때, 초안 퇴고나 연구 정리가 필요할 때</td></tr>
+      <tr><td>마지막 결과물</td><td>강단에서 쓰는 인터랙티브 대시보드(타이머, 단선도, 큐시트)</td><td>근거와 보류 사항이 남는 옵시디언 마크다운 노트</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="socratic" class="soft"><div class="wrap">
+  <div class="head"><p class="eyebrow">Skill 01 · Claude · Gemini</p><h2>소크라테스식 강해설교 코치</h2><p>이름은 <b>socratic-homiletics-coach</b>입니다. 해돈 로빈슨, 브라이언 채플, 그랜트 오즈번, 로이드 존스, 스펄전, 팀 켈러, 옥한흠 목사의 강해설교 방법을 바탕으로, 설교자가 본문 주해에서 Big Idea까지 스스로 길어 올리도록 돕습니다.</p></div>
+  <div class="cards3">
+    <div class="card"><span class="no">RULE 01</span><h3>설교문을 대신 쓰지 않습니다</h3><p>설교문 전체와 대지, 주석의 결론을 먼저 주지 않습니다. 원하는 것은 결과물이 아니라 훈련이기 때문입니다.</p></div>
+    <div class="card"><span class="no">RULE 02</span><h3>한 번에 한 가지만 묻습니다</h3><p>질문이 여러 개면 생각이 흩어집니다. 한 턴에 하나의 질문으로 본문의 한 구절, 한 동사를 다시 보게 합니다.</p></div>
+    <div class="card"><span class="no">RULE 03</span><h3>85점 넘어야 다음 단계로</h3><p>단계마다 전용 기준(100점)으로 점검합니다. 미달이면 정답 대신 다시 볼 구절과 접속사만 가리킵니다.</p></div>
+  </div>
+  <h3 style="margin:44px 0 16px">본문에서 강단까지, 일곱 걸음</h3>
+  <ol class="stage-list">
+    <li><b>00</b><div><strong>사전 인터뷰</strong><span>본문, 회중, 교단과 신학 성향, 설교 시간을 한 가지씩 답합니다. 이후 모든 해설의 틀이 됩니다.</span></div></li>
+    <li><b>01</b><div><strong>본문 관찰과 주해</strong><span>반복되는 핵심 단어와 문맥이 바뀌는 접속사를 찾아 저자의 논리를 정리합니다.</span></div></li>
+    <li><b>02</b><div><strong>타락상태초점(FCF)과 실존 진단</strong><span>본문이 드러내는 인간의 깨어짐과 마음의 우상을 오늘 성도의 삶과 연결합니다.</span></div></li>
+    <li><b>03</b><div><strong>구속사적 은혜 연결</strong><span>인간의 힘으로 풀 수 없는 문제를 하나님이 어떻게 해결하셨는지 십자가와 부활로 잇습니다.</span></div></li>
+    <li><b>04</b><div><strong>Big Idea와 들리는 적용</strong><span>주제와 부연을 한 문장으로 묶고, 성도의 삶에 일어날 변화를 적습니다.</span></div></li>
+    <li><b>4.5</b><div><strong>청중 리허설</strong><span>회의적인 장년, 바쁜 직장인, 새신자의 반문에 답하며 Big Idea를 귀로 들리는 문장으로 다듬습니다. 여기도 85점 기준입니다.</span></div></li>
+    <li><b>4.7</b><div><strong>전개 형식 선택</strong><span>연역형, 귀납형, 내러티브형, 로우리 루프 중 하나를 고르고 이유를 씁니다. 큐시트 구조의 기초가 됩니다.</span></div></li>
+    <li><b>05</b><div><strong>설교 캔버스(강단 대시보드)</strong><span>설교자가 확정한 내용만으로 타이머, 다크모드, 단선도, 큐시트가 들어 있는 HTML 한 장을 만들고, 구역 나눔 질문지와 주보·슬라이드 초안도 함께 만듭니다.</span></div></li>
+    <li><b>06</b><div><strong>설교 후 회고</strong><span>반응이 컸던 대목, 준비와 달라진 지점, 다음에 가져갈 한 가지를 회고 카드로 남깁니다. 다음 설교의 사전 인터뷰에서 참조합니다.</span></div></li>
+    <li><b>＋</b><div><strong>Full과 Lite 두 가지 모드</strong><span>Full은 1~4.5단계를 차례로 훈련합니다. Lite는 설교 메모를 한 번에 채점해 가장 약한 한두 곳만 다듬습니다. 난이도는 초급·중급·고급입니다. 단계를 통과할 때마다 받는 <b>이어하기 코드</b>를 다음 대화에 붙여 넣으면 같은 단계부터 이어집니다.</span></div></li>
+  </ol>
+  <h3 style="margin:44px 0 6px">설치</h3>
+  <table class="tbl wide" style="margin-top:12px"><thead><tr><th>사용하는 AI</th><th>설치 방법</th></tr></thead><tbody>
+    <tr><td>Claude (앱·웹)</td><td><b>socratic-coach-claude.zip</b>을 받아, 설정의 기능(Capabilities)에 있는 스킬(Skills)에서 ZIP을 올립니다. 유료 요금제에서 쓸 수 있고 화면 이름은 버전에 따라 다를 수 있습니다.</td></tr>
+    <tr><td>Claude Code</td><td>ZIP을 풀어 <code>socratic-homiletics-coach</code> 폴더를 <code>~/.claude/skills/</code> 안에 넣습니다. Windows는 사용자 폴더 안의 <code>.claude</code> 폴더 아래 <code>skills</code>입니다.</td></tr>
+    <tr><td>Gemini</td><td><b>socratic-coach-gemini.zip</b>을 풀어 <code>SKILL.md</code> 내용 전체를 대화 첫머리(또는 Gem 지침)에 붙여 넣고, 스킬을 지원하는 도구(예: Antigravity)는 그 도구의 skills 폴더에 폴더째 넣습니다.</td></tr>
+  </tbody></table>
+  <p class="note-line">※ 도구 버전에 따라 메뉴 이름과 폴더 위치가 달라질 수 있습니다. 설치가 안 되면 AI에게 “스킬을 어디에 넣어야 하는지 알려 줘”라고 물어보세요. 새 대화를 열어야 스킬 목록을 읽습니다.</p>
+  <h3 style="margin:36px 0 6px">이렇게 요청하세요</h3>
+  <div class="code" id="s1"><button class="copy" type="button" data-copy="s1">복사</button>마태복음 10:1-10, 중급 난이도 Full 모드로 소크라테스식 강해설교 코칭 시작해줘</div>
+  <div class="code" id="s3"><button class="copy" type="button" data-copy="s3">복사</button>(지난 대화에서 받은 이어하기 코드를 붙여 넣기)
+이 상태에서 계속 진행해 주십시오.</div>
+  <div class="code" id="s2"><button class="copy" type="button" data-copy="s2">복사</button>(설교 메모를 붙여 넣기)
+이 초안을 Lite 모드로 채점하고, 가장 약한 지점만 질문으로 짚어 줘</div>
+  <p style="margin-top:14px;font-size:14px;color:var(--mute)">스킬을 설치하지 않았다면 <code>SKILL.md</code> 전체를 먼저 붙여 넣은 뒤 위 문장을 이어서 보내세요. 소개 문서는 <a style="color:var(--deep);font-weight:700" href="socratic-coach-guide.html" target="_blank">소크라테스식 강해설교 코치 안내</a>와 <a style="color:var(--deep);font-weight:700" href="socratic-coach-gemini-guide.html" target="_blank">제미나이용 안내</a>에 있습니다.</p>
+</div></section>
+
+<section id="expository"><div class="wrap">
+  <div class="head"><p class="eyebrow">Skill 02 · ChatGPT · Codex</p><h2>강해설교 연구·목양 코치</h2><p>이름은 <b>coach-expository-sermon</b>입니다. 목회자에게 연구 숙제를 먼저 내지 않고, AI가 본문 구조와 해석 근거, 복음 연결, 구어체 표현을 먼저 조사해 보여 줍니다. 목회자의 경험과 판단이 꼭 필요한 곳에서만 한 번에 한 가지를 묻습니다.</p></div>
+  <ol class="stage-list">
+    <li><b>01</b><div><strong>준비 상황 파악</strong><span>본문, 설교 때와 청중, 공동체의 상황, 원하는 결과물을 확인합니다. 본문만 주어도 시작합니다.</span></div></li>
+    <li><b>02</b><div><strong>AI가 먼저 본문 조사</strong><span>본문 관찰, 가능한 해석, 근거, 대안, 확인 필요를 나눈 ‘근거 장부’를 만듭니다.</span></div></li>
+    <li><b>03</b><div><strong>복음과 사람 연결</strong><span>본문이 직접 말하는 것과 정경적 연결, 오늘의 목양 적용을 나눠 살핍니다.</span></div></li>
+    <li><b>04</b><div><strong>들리는 설교로 다듬기</strong><span>Big Idea, 개요, 적용, 구어체 표현을 다듬습니다. 이미 쓴 설교문을 넣고 검수받아도 됩니다.</span></div></li>
+    <li><b>05</b><div><strong>최종 검수와 기록</strong><span>85점 기준으로 점검하고, 근거와 보류 사항이 남는 옵시디언 노트를 만듭니다.</span></div></li>
+    <li><b>＋</b><div><strong>목양 안전장치</strong><span>상실·질병·가난을 단순히 불순종으로 환원하지 않고, 원어·학자 견해를 지어내지 않으며, 모르면 ‘확인 필요’로 표시합니다.</span></div></li>
+  </ol>
+  <h3 style="margin:44px 0 6px">설치</h3>
+  <table class="tbl wide" style="margin-top:12px"><thead><tr><th>사용하는 AI</th><th>설치 방법</th></tr></thead><tbody>
+    <tr><td>ChatGPT</td><td><b>expository-coach-chatgpt-codex.zip</b>을 받아 ChatGPT의 스킬 메뉴에서 ZIP을 올립니다. 메뉴가 보이지 않으면 압축을 풀어 <code>SKILL.md</code> 내용을 대화 첫머리에 붙여 넣으세요.</td></tr>
+    <tr><td>Codex</td><td>ZIP을 풀어 <code>coach-expository-sermon</code> 폴더를 <code>~/.codex/skills/</code> 안에 넣습니다.</td></tr>
+    <tr><td>옵시디언 노트</td><td>코치가 만들어 주는 <code>.md</code> 파일을 옵시디언 보관함 폴더에 넣으면 됩니다. 노트 파일은 파이썬이 있는 환경에서 <code>scripts/build_note.py</code>로 만듭니다. 보관함에 자동 저장하려면 별도 연결이 필요합니다.</td></tr>
+  </tbody></table>
+  <h3 style="margin:36px 0 6px">이렇게 요청하세요</h3>
+  <div class="code" id="e1"><button class="copy" type="button" data-copy="e1">복사</button>마태복음 10:1–10을 강해설교로 준비합니다. 개역개정을 기준으로 앞뒤 문맥과 본문 흐름을 먼저 조사해 주세요. 본문 관찰, 가능한 해석, 다른 읽기와 확인할 자료를 구분해 주시고, 목양적 적용은 아직 가설로 표시해 주세요. 제 판단이 필요한 부분만 한 번에 한 가지 질문해 주세요.</div>
+  <p style="margin-top:14px;font-size:14px;color:var(--mute)">마태복음 10:1–10으로 시험한 결과와 확인 항목은 <a style="color:var(--deep);font-weight:700" href="expository-coach-guide.html" target="_blank">강해설교 연구·목양 코치 사용 안내</a>에 있습니다. 시험 결과는 설교 확정안이 아니라 연구의 출발점입니다.</p>
+</div></section>
+
+<section id="download" class="soft"><div class="wrap">
+  <div class="head"><p class="eyebrow">Download</p><h2>스킬 파일 받기</h2><p>내가 쓰는 AI에 맞는 ZIP을 받으세요. 압축을 풀면 <code>SKILL.md</code>가 들어 있는 폴더가 나옵니다.</p></div>
+  <div class="ver">
+    <div class="card"><span class="no">CLAUDE</span><h3>소크라테스식 코치<small>socratic-homiletics-coach</small></h3><p>SKILL.md(Phase 0~6), 단계별 채점 기준, 강단 대시보드 템플릿이 들어 있습니다.</p><div class="actions"><a class="btn btn-primary" href="downloads/socratic-coach-claude.zip" download>ZIP 받기</a><a class="btn btn-line" href="socratic-coach-guide.html" target="_blank">안내 문서</a></div></div>
+    <div class="card"><span class="no">GEMINI</span><h3>소크라테스식 코치<small>제미나이 Canvas용</small></h3><p>같은 코칭 구조에 구글 검색 확인과 Canvas 대시보드 렌더링을 맞춘 버전입니다.</p><div class="actions"><a class="btn btn-primary" href="downloads/socratic-coach-gemini.zip" download>ZIP 받기</a><a class="btn btn-line" href="socratic-coach-gemini-guide.html" target="_blank">안내 문서</a></div></div>
+    <div class="card"><span class="no">CHATGPT · CODEX</span><h3>연구·목양 코치<small>coach-expository-sermon</small></h3><p>본문 조사, 목양 검토, 옵시디언 노트 스크립트와 커스텀 GPT용 참고 문서가 들어 있습니다.</p><div class="actions"><a class="btn btn-primary" href="downloads/expository-coach-chatgpt-codex.zip" download>ZIP 받기</a><a class="btn btn-line" href="expository-coach-guide.html" target="_blank">안내 문서</a></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">Promise</p><h2>코치의 약속</h2></div>
+  <div class="cards3">
+    <div class="card"><span class="no">PROMISE 01</span><h3>설교의 주인은 설교자입니다</h3><p>AI는 조사와 질문과 검수를 돕고, 무엇을 선포할지의 판단은 목회자가 합니다.</p></div>
+    <div class="card"><span class="no">PROMISE 02</span><h3>지어내지 않습니다</h3><p>확신이 없는 원어와 인용은 ‘확인 필요’로 표시합니다. 최종 확인은 성경 원문과 렉시콘, 주석으로 하세요.</p></div>
+    <div class="card"><span class="no">PROMISE 03</span><h3>성도의 사연을 지킵니다</h3><p>상담과 심방 이야기는 허락 없이 실명으로 남기지 않고, 공개형 AI에는 개인을 알아볼 정보를 넣지 않습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="closing"><div class="wrap"><h2>이번 주 설교 본문 하나로<br>먼저 써 보세요.</h2><p>막히는 곳이 있으면 연구소에 편하게 질문해 주세요. 현장의 이야기가 다음 연구의 출발점이 됩니다.</p><div class="actions"><a class="btn btn-primary" href="#download">ZIP 받기</a><a class="btn btn-line" href="https://open.kakao.com/o/smi51Hqi" target="_blank" rel="noopener noreferrer">연구소에 문의하기</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 목회 AI 연구소 · Ministry AI Lab</span><span>변화는 따라가되, 본질은 놓치지 않습니다.</span></div></footer>
+<div class="music-dock"><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="배경 음악 재생"><span class="music-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 3v10.18A3 3 0 1 0 20 16V7h2V3h-4ZM9 6v9.18A3 3 0 1 0 11 18V10h4V6H9Z"/></svg></span><span class="music-state" id="musicState">음악 듣기</span></button><audio id="bgm" src="../assets/music-a.mp3" preload="none" loop></audio></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

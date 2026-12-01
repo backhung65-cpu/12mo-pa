@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대체되는 세상, 대체되지 않는 사람 · PDF 뷰어 | 목회 AI 연구소</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--navy:#111827;--line:#E2E8F0;--deep:#154FDF;--grad:linear-gradient(115deg,#EA48E1,#A8AEFE 48%,#1580FD 84%,#154FDF)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;background:#e9edf5;color:#334155;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad)}
+.title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);margin-right:auto;min-width:0}
+.title img{height:28px}
+.title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp{display:flex;align-items:center;gap:6px}
+.b{min-width:38px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
+.b:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.b.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.b.pri:hover{background:var(--deep)}
+.pg{width:64px;height:38px;border:1px solid var(--line);border-radius:10px;text-align:center;color:var(--navy);font-weight:700}
+.of{font-size:14px;color:#64748b;min-width:44px}
+.main{flex:1;display:flex;min-height:0}
+.toc{width:300px;max-width:84vw;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:12px 8px 40px;display:none}
+.toc.open{display:block}
+.toc h2{margin:6px 10px 10px;font-size:14px;color:var(--navy)}
+.toc a{display:block;padding:7px 10px;border-radius:8px;font-size:14px;color:#334155;cursor:pointer;line-height:1.4}
+.toc a:hover{background:#eef2ff;color:var(--deep)}
+.toc a.l1{padding-left:24px;font-size:13px;color:#64748b}
+.toc a.l2{padding-left:38px;font-size:13px;color:#64748b}
+.scroll{position:relative;flex:1;overflow:auto;padding:18px 10px 80px;scroll-behavior:auto}
+.pages{margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.page{position:relative;background:#fff;box-shadow:0 10px 30px -16px rgba(10,16,32,.45);border-radius:2px;overflow:hidden}
+.page canvas{display:block;width:100%;height:100%}
+.page .n{position:absolute;right:8px;bottom:6px;font-size:11px;color:#94a3b8}
+.ld{position:fixed;inset:0;display:grid;place-items:center;background:rgba(233,237,245,.9);z-index:20;text-align:center}
+.ld.hide{display:none}
+.ld p{margin:10px 0 0;color:#475569}
+.prog{width:220px;height:6px;border-radius:6px;background:#dbe3f2;overflow:hidden;margin:14px auto 0}
+.prog i{display:block;height:100%;width:0;background:var(--grad)}
+.err{max-width:520px;margin:60px auto;padding:24px;background:#fff;border-radius:16px;text-align:center}
+@media(max-width:640px){.title span{display:none}.pg{width:54px}.bar{padding:8px 10px;gap:6px}.toc{position:absolute;top:0;bottom:0;left:0;z-index:4;margin-top:0;box-shadow:0 0 30px rgba(0,0,0,.2)}.main{position:relative}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="title"><img src="../assets/logo.png" alt=""><span>대체되는 세상, 대체되지 않는 사람 · PDF</span></div>
+  <div class="grp"><button class="b" id="tocBtn" type="button" hidden>목차</button></div>
+  <div class="grp"><button class="b" id="prev" type="button" aria-label="이전 쪽">‹</button><input class="pg" id="pg" type="text" inputmode="numeric" value="1" aria-label="쪽 번호"><span class="of" id="of">/ -</span><button class="b" id="next" type="button" aria-label="다음 쪽">›</button></div>
+  <div class="grp"><button class="b" id="zo" type="button" aria-label="축소">−</button><button class="b" id="fit" type="button">폭 맞춤</button><button class="b" id="zi" type="button" aria-label="확대">＋</button></div>
+  <div class="grp"><a class="b pri" href="ebook-replaced-world.pdf" download>PDF 내려받기</a><a class="b" href="../index.html#book">← 레터로</a></div>
+</div>
+<div class="main">
+  <nav class="toc" id="toc" aria-label="목차"><h2>목차</h2></nav>
+  <div class="scroll" id="scroll"><div class="pages" id="pages"></div></div>
+</div>
+<div class="ld" id="ld"><div><b>책을 불러오는 중입니다</b><p id="ldmsg">처음 한 번은 몇 초 걸릴 수 있어요.</p><div class="prog"><i id="bar"></i></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  var URL_PDF='ebook-replaced-world.pdf';
+  var $=function(id){return document.getElementById(id)};
+  var scroll=$('scroll'), pagesEl=$('pages'), pgIn=$('pg'), ofEl=$('of'), ld=$('ld'), bar=$('bar');
+  if(!window.pdfjsLib){ ld.classList.add('hide'); scroll.innerHTML='<div class="err"><b>뷰어를 불러오지 못했습니다.</b><p>인터넷 연결을 확인하거나 아래 버튼으로 PDF를 바로 열어 주세요.</p><p><a class="b pri" href="'+URL_PDF+'" target="_blank">PDF 바로 열기</a></p></div>'; return; }
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var pdf, N=0, ratio=1.414, fitW=true, userW=0, dpr=Math.min(window.devicePixelRatio||1,2), cur=1, slots=[], rendered={}, io;
+
+  function baseWidth(){ var avail=scroll.clientWidth-20; return Math.max(280,Math.min(avail,900)); }
+  function pageWidth(){ return fitW?baseWidth():userW; }
+  function layout(){ var w=pageWidth(); slots.forEach(function(s){ s.style.width=w+'px'; s.style.height=Math.round(w*(s._r||ratio))+'px'; }); }
+  function clear(i){ var s=slots[i-1]; if(!s) return; var c=s.querySelector('canvas'); if(c){ c.width=c.height=0; c.remove(); } delete rendered[i]; }
+
+  async function render(i){
+    var s=slots[i-1]; if(!s||rendered[i]) return; rendered[i]=1;
+    try{
+      var p=await pdf.getPage(i), v1=p.getViewport({scale:1}); s._r=v1.height/v1.width;
+      var w=pageWidth(); s.style.height=Math.round(w*s._r)+'px';
+      var sc=(w/v1.width)*dpr, vp=p.getViewport({scale:sc});
+      var c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+      await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      var old=s.querySelector('canvas'); if(old) old.remove(); s.insertBefore(c,s.firstChild);
+    }catch(e){ delete rendered[i]; }
+  }
+
+  function observe(){
+    if(io) io.disconnect();
+    io=new IntersectionObserver(function(es){ es.forEach(function(e){ var i=+e.target.dataset.i; if(e.isIntersecting) render(i); else if(Math.abs(i-cur)>6) clear(i); }); },{root:scroll,rootMargin:'1200px 0px'});
+    slots.forEach(function(s){io.observe(s)});
+  }
+
+  function updateCur(){
+    var top=scroll.scrollTop+scroll.clientHeight*0.3, lo=0, hi=N-1;
+    while(lo<hi){ var m=(lo+hi+1)>>1; if(slots[m].offsetTop<=top) lo=m; else hi=m-1; }
+    var n=lo+1; if(n!==cur){ cur=n; pgIn.value=n; if(location.hash!=='#page='+n) history.replaceState(null,'','#page='+n); }
+  }
+  var tick; scroll.addEventListener('scroll',function(){ cancelAnimationFrame(tick); tick=requestAnimationFrame(updateCur); },{passive:true});
+
+  function go(i){ i=Math.max(1,Math.min(N,i|0)); var s=slots[i-1]; if(s){ scroll.scrollTop=s.offsetTop-10; cur=i; pgIn.value=i; render(i); } }
+  function rezoom(){ var keep=cur; layout(); Object.keys(rendered).forEach(function(k){ clear(+k) }); go(keep); observe(); }
+
+  $('prev').onclick=function(){go(cur-1)}; $('next').onclick=function(){go(cur+1)};
+  pgIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){ go(parseInt(pgIn.value,10)||1); pgIn.blur(); } });
+  pgIn.addEventListener('focus',function(){pgIn.select()});
+  $('zi').onclick=function(){ userW=Math.min(2000,pageWidth()*1.2); fitW=false; rezoom(); };
+  $('zo').onclick=function(){ userW=Math.max(260,pageWidth()/1.2); fitW=false; rezoom(); };
+  $('fit').onclick=function(){ fitW=true; rezoom(); };
+  addEventListener('keydown',function(e){ if(e.target===pgIn) return; if(e.key==='ArrowRight'||e.key==='PageDown'){ go(cur+1); e.preventDefault(); } if(e.key==='ArrowLeft'||e.key==='PageUp'){ go(cur-1); e.preventDefault(); } });
+  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(fitW) rezoom(); },250); });
+
+  async function buildToc(){
+    try{
+      var ol=await pdf.getOutline(); if(!ol||!ol.length) return;
+      var box=$('toc'); $('tocBtn').hidden=false;
+      async function walk(items,d){
+        for(var k=0;k<items.length;k++){ var it=items[k]; var a=document.createElement('a'); a.textContent=it.title; a.className='l'+Math.min(d,2);
+          (function(it){ a.onclick=async function(){ try{ var dest=typeof it.dest==='string'?await pdf.getDestination(it.dest):it.dest; if(dest){ var idx=await pdf.getPageIndex(dest[0]); go(idx+1); if(innerWidth<=640) box.classList.remove('open'); } }catch(e){} }; })(it);
+          box.appendChild(a); if(it.items&&it.items.length&&d<1) await walk(it.items,d+1); }
+      }
+      await walk(ol,0);
+      $('tocBtn').onclick=function(){ box.classList.toggle('open') };
+    }catch(e){}
+  }
+
+  var task=pdfjsLib.getDocument({url:URL_PDF,rangeChunkSize:1<<20,disableAutoFetch:true,disableStream:false});
+  task.onProgress=function(p){ if(p.total){ bar.style.width=Math.round(p.loaded/p.total*100)+'%'; } };
+  task.promise.then(async function(doc){
+    pdf=doc; N=doc.numPages; ofEl.textContent='/ '+N;
+    var p1=await pdf.getPage(1), v=p1.getViewport({scale:1}); ratio=v.height/v.width;
+    for(var i=1;i<=N;i++){ var d=document.createElement('div'); d.className='page'; d.dataset.i=i; d._r=ratio; var n=document.createElement('span'); n.className='n'; n.textContent=i; d.appendChild(n); pagesEl.appendChild(d); slots.push(d); }
+    layout(); observe(); ld.classList.add('hide');
+    var m=(location.hash||'').match(/page=(\d+)/); go(m?+m[1]:1);
+    buildToc();
+  }).catch(function(err){
+    ld.classList.add('hide');
+    scroll.innerHTML='<div class="err"><b>PDF를 불러오지 못했습니다.</b><p>브라우저 기본 뷰어로 열거나 내려받아 읽어 주세요.</p><p><a class="b pri" href="'+URL_PDF+'" target="_blank">PDF 바로 열기</a></p></div>';
+  });
+})();
+</script>
+</body>
+</html>

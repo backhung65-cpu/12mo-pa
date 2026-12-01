@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026년 11월 GPT 업데이트와 12월 목회 적용 로드맵, 바로 쓰는 목회 프롬프트 모음">
+  <meta name="theme-color" content="#ffffff">
+  <title>11–12월 GPT 목회 적용 브리핑 | 목회 AI 연구소</title>
+  <style>
+    :root {
+      --ink: #0a1020;
+      --headline: #111827;
+      --body: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --surface: #f8fafc;
+      --white: #ffffff;
+      --blue: #154fdf;
+      --blue-mid: #1580fd;
+      --magenta: #ea48e1;
+      --fusion: linear-gradient(115deg, #ea48e1 0%, #fa8af9 18%, #a8aefe 48%, #6496fd 68%, #1580fd 84%, #154fdf 100%);
+      --fusion-soft: linear-gradient(115deg, rgba(234,72,225,.65) 0%, rgba(168,174,254,.55) 48%, rgba(21,128,253,.65) 100%);
+      --max: 1180px;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--body);
+      background: var(--white);
+      font-family: Pretendard Variable, Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      letter-spacing: -.012em;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid rgba(21,128,253,.36); outline-offset: 3px; }
+
+    .progress {
+      position: fixed; inset: 0 auto auto 0; z-index: 100;
+      width: 0; height: 3px; background: var(--fusion);
+    }
+    .shell { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid rgba(226,232,240,.86);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-weight: 760; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 12px; background: var(--fusion); position: relative; overflow: hidden; }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: rgba(255,255,255,.9); border-radius: 2px; }
+    .brand-mark::before { width: 16px; height: 4px; left: 10px; top: 16px; }
+    .brand-mark::after { width: 4px; height: 16px; left: 16px; top: 10px; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; line-height: 1.2; letter-spacing: .06em; font-weight: 650; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .print-btn, .btn {
+      border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; font-weight: 720; letter-spacing: -.015em;
+    }
+    .print-btn { color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+    .btn-primary { color: white; background: var(--ink); }
+    .btn-secondary { color: var(--ink); background: white; border: 1px solid var(--line); }
+
+    .hero { position: relative; overflow: hidden; padding: 88px 0 72px; }
+    .hero::before {
+      content: ""; position: absolute; width: 640px; height: 480px; right: -230px; top: -150px;
+      background: var(--fusion-soft); opacity: .23; filter: blur(78px); border-radius: 50%; pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 64px; }
+    .eyebrow { margin: 0 0 18px; color: var(--blue); font-size: 12px; font-weight: 780; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3 { margin-top: 0; color: var(--headline); text-wrap: balance; }
+    h1 { margin-bottom: 24px; font-size: clamp(42px, 5.2vw, 72px); line-height: 1.09; letter-spacing: -.048em; }
+    h2 { margin-bottom: 18px; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.2; letter-spacing: -.038em; }
+    h3 { margin-bottom: 10px; font-size: 21px; line-height: 1.34; letter-spacing: -.024em; }
+    .gradient-text { color: transparent; background: var(--fusion); -webkit-background-clip: text; background-clip: text; }
+    .hero-lead { max-width: 680px; margin: 0 0 28px; font-size: 18px; line-height: 1.72; color: var(--body); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fusion); }
+    .hero-visual { position: relative; }
+    .visual-frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); aspect-ratio: 4 / 3; }
+    .visual-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .visual-note { position: absolute; right: -18px; bottom: -22px; width: min(290px, 76%); padding: 18px 20px; border: 1px solid rgba(226,232,240,.9); border-radius: 16px; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); color: var(--ink); font-size: 14px; line-height: 1.55; }
+    .visual-note strong { display: block; margin-bottom: 4px; }
+
+    .signal { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .signal-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .signal-item { min-height: 116px; padding: 24px 20px; border-right: 1px solid var(--line); }
+    .signal-item:last-child { border-right: 0; }
+    .signal-item span { display: block; margin-bottom: 7px; color: var(--blue); font-size: 11px; font-weight: 790; letter-spacing: .1em; }
+    .signal-item strong { display: block; color: var(--ink); font-size: 15px; line-height: 1.45; }
+
+    section { padding: 104px 0; }
+    .section-head { max-width: 780px; margin-bottom: 48px; }
+    .section-head p:not(.eyebrow) { margin: 0; font-size: 17px; color: var(--muted); }
+    .fusion-rule { width: 96px; height: 4px; margin-bottom: 28px; border-radius: 99px; background: var(--fusion); }
+    .surface { background: var(--surface); }
+
+    .summary-layout { display: grid; grid-template-columns: .88fr 1.12fr; gap: 56px; align-items: start; }
+    .sticky-note { position: sticky; top: 112px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    .sticky-note .big { display: block; margin: 6px 0 8px; color: var(--ink); font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.05em; }
+    .sticky-note p { margin: 0; color: var(--muted); }
+    .update-list { border-top: 1px solid var(--line); }
+    .update { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .update-num { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--blue); font-weight: 800; background: white; }
+    .update p { margin: 0; color: var(--muted); }
+    .tagline { display: inline-block; margin-top: 10px; color: var(--blue); font-size: 12px; font-weight: 760; }
+
+    .direction-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .direction { min-height: 300px; padding: 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; }
+    .direction .kicker { color: var(--blue); font-weight: 790; font-size: 12px; letter-spacing: .08em; }
+    .direction p { color: var(--muted); }
+    .direction ul { margin: 18px 0 0; padding-left: 18px; }
+    .direction li + li { margin-top: 7px; }
+
+    .method { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .method-steps { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .method-step { display: grid; grid-template-columns: 68px 1fr; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .method-step b { color: var(--blue); font-size: 12px; letter-spacing: .08em; }
+    .method-step strong { display: block; color: var(--ink); margin-bottom: 4px; }
+    .method-step p { margin: 0; color: var(--muted); }
+    .formula { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: white; }
+    .formula-head { padding: 26px 28px; color: white; background: var(--ink); }
+    .formula-head span { color: #cbd5e1; font-size: 12px; letter-spacing: .12em; font-weight: 760; }
+    .formula-head strong { display: block; margin-top: 8px; font-size: 31px; letter-spacing: .02em; }
+    .formula-body { padding: 28px; }
+    .formula-row { display: grid; grid-template-columns: 36px 100px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .formula-row:last-child { border-bottom: 0; }
+    .formula-row em { font-style: normal; color: var(--blue); font-weight: 850; }
+    .formula-row b { color: var(--ink); }
+    .formula-row span { color: var(--muted); }
+
+    .prompt-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter-btn { min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--muted); cursor: pointer; font-weight: 690; }
+    .filter-btn[aria-pressed="true"] { color: white; background: var(--ink); border-color: var(--ink); }
+    .prompts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .prompt-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: white; overflow: hidden; }
+    .prompt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 24px 18px; }
+    .prompt-top .label { color: var(--blue); font-size: 11px; font-weight: 790; letter-spacing: .08em; }
+    .prompt-top h3 { margin: 6px 0 0; }
+    .copy-btn { flex: none; min-height: 38px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 720; }
+    .copy-btn.copied { color: white; background: var(--blue); border-color: var(--blue); }
+    .prompt-preview { flex: 1; margin: 0; padding: 0 24px 24px; color: var(--muted); }
+    details { border-top: 1px solid var(--line); background: var(--surface); }
+    summary { cursor: pointer; list-style: none; padding: 17px 24px; color: var(--ink); font-weight: 720; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--blue); font-size: 20px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    .prompt-text { margin: 0; padding: 0 24px 24px; color: var(--body); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .guardrail { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+    .guardrail-quote { padding: 34px; border-left: 4px solid transparent; border-image: var(--fusion) 1; background: white; color: var(--ink); font-size: 24px; line-height: 1.5; font-weight: 740; letter-spacing: -.025em; }
+    .checklist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .checklist li { position: relative; padding: 20px 0 20px 38px; border-bottom: 1px solid var(--line); }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; top: 20px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--blue); background: rgba(21,128,253,.08); font-weight: 900; }
+    .checklist strong { color: var(--ink); }
+
+    .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .week { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .week .num { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+    .week h3 { margin-top: 9px; }
+    .week p { margin: 0; color: var(--muted); }
+    .week strong { display: block; margin-top: 18px; color: var(--ink); font-size: 13px; }
+
+    .source-list { display: grid; gap: 12px; }
+    .source-link { display: grid; grid-template-columns: 42px 1fr auto; gap: 16px; align-items: center; padding: 20px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; background: white; }
+    .source-link:hover { border-color: #a8aefe; }
+    .source-link .icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--blue); background: rgba(21,128,253,.07); font-weight: 850; }
+    .source-link strong { display: block; color: var(--ink); }
+    .source-link small { color: var(--muted); }
+    .source-link .arrow { color: var(--blue); font-size: 20px; }
+    .disclosure { margin-top: 20px; padding: 18px 20px; border-left: 3px solid var(--blue); background: var(--surface); color: var(--muted); font-size: 14px; }
+
+    .final-cta { padding: 56px 0 96px; }
+    .cta-box { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; padding: 42px; border: 1px solid var(--line); border-radius: 24px; background: var(--ink); color: white; }
+    .cta-box::after { content: ""; position: absolute; width: 380px; height: 260px; right: -90px; top: -110px; border-radius: 50%; background: var(--fusion); opacity: .24; filter: blur(50px); }
+    .cta-box h2 { margin-bottom: 8px; color: white; }
+    .cta-box p { margin: 0; color: #cbd5e1; }
+    .cta-box .btn { position: relative; z-index: 1; color: var(--ink); background: white; }
+    footer { padding: 36px 0 52px; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 13px; }
+    .footer-row strong { color: var(--ink); }
+
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 90; transform: translateY(24px); opacity: 0; pointer-events: none; padding: 13px 16px; border-radius: 12px; background: var(--ink); color: white; font-size: 14px; transition: .22s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .nav-links a { display: none; }
+      .hero-grid, .summary-layout, .method, .guardrail { grid-template-columns: 1fr; }
+      .hero-grid { gap: 48px; }
+      .hero-visual { max-width: 680px; }
+      .signal-grid { grid-template-columns: repeat(3, 1fr); }
+      .signal-item:nth-child(3) { border-right: 0; }
+      .signal-item:nth-child(n+4) { border-top: 1px solid var(--line); }
+      .sticky-note { position: static; }
+      .direction-grid { grid-template-columns: 1fr 1fr; }
+      .roadmap { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(calc(100% - 32px), var(--max)); }
+      .nav { min-height: 64px; }
+      .brand small, .print-btn { display: none; }
+      .hero { padding: 64px 0 56px; }
+      .hero-grid { gap: 38px; }
+      h1 { font-size: clamp(38px, 12vw, 54px); }
+      .hero-lead { font-size: 16px; }
+      .visual-note { right: 12px; bottom: -28px; }
+      .signal-grid { grid-template-columns: 1fr; }
+      .signal-item, .signal-item:nth-child(3) { border-right: 0; border-top: 1px solid var(--line); min-height: 0; }
+      .signal-item:first-child { border-top: 0; }
+      section { padding: 80px 0; }
+      .section-head { margin-bottom: 34px; }
+      .direction-grid, .prompts, .roadmap { grid-template-columns: 1fr; }
+      .direction { min-height: 0; }
+      .formula-row { grid-template-columns: 30px 82px 1fr; }
+      .source-link { grid-template-columns: 42px 1fr; }
+      .source-link .arrow { display: none; }
+      .cta-box { grid-template-columns: 1fr; padding: 30px; }
+      .cta-box .btn { justify-self: start; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      .progress, .site-header, .hero-actions, .prompt-filter, .copy-btn, .toast, .final-cta { display: none !important; }
+      body { color: #111; }
+      .shell { width: 100%; max-width: none; }
+      .hero, section { padding: 34px 0; }
+      .hero-grid, .summary-layout, .method, .guardrail { grid-template-columns: 1fr; }
+      .visual-frame { max-width: 520px; }
+      details { break-inside: avoid; }
+      details > * { display: block !important; }
+      .prompt-text { display: block; }
+      .prompt-card, .direction, .week { break-inside: avoid; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="페이지 맨 위로">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>목회 AI 연구소<small>MINISTRY AI LAB</small></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#changes">핵심 변화</a>
+        <a href="#direction">12월 방향</a>
+        <a href="#prompts">목회 프롬프트</a>
+        <a href="#sources">출처</a>
+        <button class="print-btn" type="button" onclick="window.print()">인쇄·PDF 저장</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">NOV–DEC 2026 · PARTNER BRIEF</p>
+          <h1>답변을 넘어,<br><span class="gradient-text">사역의 흐름</span>을<br>함께 설계하는 GPT</h1>
+          <p class="hero-lead">11월의 GPT는 더 정확한 지시 이행과 이미지 이해를 바탕으로, 대화·문서·슬라이드·협업 공간을 하나의 작업 흐름으로 연결하기 시작했습니다. 12월에는 “잘 묻는 법”을 넘어 “검증 가능한 반복 사역”으로 전환할 때입니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#changes">5가지 핵심 변화 보기</a>
+            <a class="btn btn-secondary" href="#prompts">바로 쓰는 프롬프트</a>
+          </div>
+          <div class="meta-row">
+            <span class="pill"><span class="dot"></span> 기준일 2026.11.30</span>
+            <span class="pill">파트너 공유용</span>
+            <span class="pill">OpenAI 공식 자료 기반</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <img src="ministry-ai-lab-logo.png" alt="마젠타와 블루가 부드럽게 겹쳐진 목회 AI 연구소 AI+Cross 로고">
+          </div>
+          <div class="visual-note"><strong>이번 브리핑의 한 문장</strong>GPT를 ‘초안 작성기’에 머물게 하지 말고, 사람이 최종 판단하는 사역 워크플로의 동역자로 사용합니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal" aria-label="발전 방향 요약">
+      <div class="shell signal-grid">
+        <div class="signal-item"><span>01 · GPT-6.2</span><strong>지시·이미지 이해의 향상</strong></div>
+        <div class="signal-item"><span>02 · WORK</span><strong>복합 작업과 완성 결과물</strong></div>
+        <div class="signal-item"><span>03 · SPACE</span><strong>페이지·슬라이드 공동 편집</strong></div>
+        <div class="signal-item"><span>04 · IMAGES</span><strong>일관된 이미지 생성과 수정</strong></div>
+        <div class="signal-item"><span>05 · WORKFLOW</span><strong>대화에서 사역 시스템으로</strong></div>
+      </div>
+    </div>
+
+    <section id="changes">
+      <div class="shell">
+        <div class="section-head">
+          <div class="fusion-rule"></div>
+          <p class="eyebrow">WHAT CHANGED IN NOVEMBER</p>
+          <h2>11월, 무엇이 실제로 달라졌나</h2>
+          <p>기능 이름보다 중요한 것은 사용 방식의 변화입니다. GPT는 대화창 안의 조언자에서, 자료를 읽고 페이지·문서·슬라이드 같은 결과물을 만드는 작업 동반자로 이동하고 있습니다.</p>
+        </div>
+        <div class="summary-layout">
+          <aside class="sticky-note">
+            <span class="eyebrow">핵심 관찰</span>
+            <strong class="big">3→1</strong>
+            <p>Chat의 대화, Work의 다단계 실행, Space의 공동 결과물이 하나의 환경으로 연결되고 있습니다. 목회 현장에서는 “도구를 많이 쓰는 능력”보다 “어떤 작업을 어디에서, 어떤 검증 절차로 수행할지 설계하는 능력”이 더 중요해집니다.</p>
+          </aside>
+          <div class="update-list">
+            <article class="update">
+              <div class="update-num">1</div>
+              <div><h3>GPT‑6.2: 복잡한 지시와 이미지 이해가 더 정확하게</h3><p>11월 23일부터 Chat 탭에 적용되기 시작한 GPT‑6.2는 세부 지시를 따라 복잡한 요청을 처리하고, 온라인 정보를 찾으며, 공유한 이미지를 이해하는 능력이 향상됐습니다. 일상 대화에서도 필요한 후속 질문이나 다음 행동을 더 잘 제안합니다.</p><span class="tagline">목회 적용 · 긴 설교 원고 검수, 주보·포스터 분석, 여러 조건이 있는 기획안</span></div>
+            </article>
+            <article class="update">
+              <div class="update-num">2</div>
+              <div><h3>GPT‑6.2 Astra와 Sol: 어려운 일과 일상 업무를 구분</h3><p>11월 17일 GPT‑6.2 Astra와 Sol이 ChatGPT Work에 도입됐습니다. Astra는 여러 자료를 비교하고 결론을 검증하는 고난도 연구·전문 작업에, Sol은 회의 메모 정리·글쓰기·다단계 일상 업무에 맞습니다.</p><span class="tagline">목회 적용 · Astra는 장기 전략과 복합 연구, Sol은 주간 행정과 콘텐츠 제작</span></div>
+            </article>
+            <article class="update">
+              <div class="update-num">3</div>
+              <div><h3>ChatGPT Space: 대화 결과를 공동 작업 공간으로</h3><p>11월 20일부터 Plus 사용자에게도 Space가 확대됐습니다. GPT와 함께 페이지·프레젠테이션을 만들고, 권한이 있는 사람과 공동 편집하며, 연결된 앱과 도구의 정보로 내용을 최신 상태에 가깝게 유지할 수 있습니다.</p><span class="tagline">목회 적용 · 설교 시리즈 보드, 부서 사역 계획, 파트너 교육자료 공동 제작</span></div>
+            </article>
+            <article class="update">
+              <div class="update-num">4</div>
+              <div><h3>ChatGPT Images 2.6: 더 빠르고 일관된 시각 콘텐츠</h3><p>11월 4일 공개된 Images 2.6은 이미지 생성 속도를 높이고, 배경을 바꾸는 편집에서도 인물의 옷이나 주요 특징을 더 잘 유지합니다. GIF 제작과 저장한 참고 이미지 재사용도 순차적으로 제공됩니다.</p><span class="tagline">목회 적용 · 절기 카드뉴스 변형, 행사 이미지 시리즈, 캐릭터 일관성 유지</span></div>
+            </article>
+            <article class="update">
+              <div class="update-num">5</div>
+              <div><h3>Chat·Work·Space: 질문에서 완성형 사역 결과물로</h3><p>공식 안내는 Chat을 빠른 대화와 일상 질문에, Work를 긴 다단계 작업과 완성 결과물에 구분합니다. Space는 그 결과물을 팀이 함께 편집하고 축적하는 장소가 됩니다. 같은 GPT라도 목적에 맞는 작업 공간 선택이 중요해졌습니다.</p><span class="tagline">목회 적용 · Chat에서 탐색 → Work에서 제작 → Space에서 검토·공유</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="direction" class="surface">
+      <div class="shell">
+        <div class="section-head">
+          <div class="fusion-rule"></div>
+          <p class="eyebrow">DECEMBER MINISTRY DIRECTION</p>
+          <h2>12월, 목회 현장은 이렇게 준비합니다</h2>
+          <p>아래는 미발표 제품 기능의 예측이 아니라, 11월까지 확인된 변화에 근거한 목회 적용 로드맵입니다.</p>
+        </div>
+        <div class="direction-grid">
+          <article class="direction"><span class="kicker">DIRECTION 01</span><h3>Chat·Work·Space를 목적에 맞게</h3><p>질문과 탐색은 Chat, 자료가 많은 다단계 제작은 Work, 팀 공동 편집과 축적은 Space로 구분합니다.</p><ul><li>Chat · 빠른 아이디어와 확인</li><li>Work · 완성형 문서와 분석</li><li>Space · 공동 검토와 업데이트</li></ul></article>
+          <article class="direction"><span class="kicker">DIRECTION 02</span><h3>Astra와 Sol을 난이도에 맞게</h3><p>모든 일에 가장 강한 모델을 쓰기보다, 고난도 판단은 Astra, 반복되는 일상 업무는 Sol로 시작합니다.</p><ul><li>Astra · 전략·복합 연구</li><li>Sol · 글쓰기·회의·행정</li><li>결과 품질과 사용량 함께 점검</li></ul></article>
+          <article class="direction"><span class="kicker">DIRECTION 03</span><h3>생성보다 근거 확인을 먼저</h3><p>성경 인용, 통계, 저자 문장, 역사적 사실은 출처와 원문 대조를 기본값으로 만듭니다.</p><ul><li>모르면 모른다고 표시</li><li>사실과 해석 분리</li><li>확인 링크와 페이지 요구</li></ul></article>
+          <article class="direction"><span class="kicker">DIRECTION 04</span><h3>개인 프롬프트에서 팀 템플릿으로</h3><p>자주 쓰는 지시와 교회 고유 양식을 Work·Space의 반복 템플릿으로 정리해 담당자가 달라도 품질을 유지합니다.</p><ul><li>교회 문체와 용어</li><li>필수 항목과 금지 항목</li><li>사람 승인 지점</li></ul></article>
+          <article class="direction"><span class="kicker">DIRECTION 05</span><h3>목회적 판단은 사람에게</h3><p>GPT는 관점, 대안, 질문을 확장하지만 영적 분별과 관계적 책임을 대신하지 않습니다.</p><ul><li>상담 진단 자동화 금지</li><li>설교 최종 원고 직접 검토</li><li>대상자의 맥락과 존엄 우선</li></ul></article>
+          <article class="direction"><span class="kicker">DIRECTION 06</span><h3>작게 시작해 매주 개선</h3><p>전 교회 도입보다 한 사역을 4주간 시험하고 시간 절감, 오류, 만족도, 위험을 함께 기록합니다.</p><ul><li>한 팀·한 업무 선정</li><li>전후 시간 비교</li><li>프롬프트 버전 관리</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="shell">
+        <div class="section-head">
+          <div class="fusion-rule"></div>
+          <p class="eyebrow">HOW TO PROMPT</p>
+          <h2>프롬프트는 “역할”보다 “작업 계약”입니다</h2>
+          <p>막연히 “전문가처럼 해줘”라고 하기보다, 무엇을 근거로 어디까지 일하고 어떤 형식으로 검증할지 먼저 합의하세요.</p>
+        </div>
+        <div class="method">
+          <div class="method-steps">
+            <div class="method-step"><b>STEP 1</b><div><strong>자료를 먼저 제공합니다</strong><p>본문, 회의 메모, 교회 상황, 대상 연령처럼 답변이 근거로 삼을 내용을 구분해 넣습니다.</p></div></div>
+            <div class="method-step"><b>STEP 2</b><div><strong>해야 할 일과 하지 말 일을 씁니다</strong><p>분석·비교·초안 작성과 함께 추측 금지, 개인정보 제외, 특정 판단 유보를 명시합니다.</p></div></div>
+            <div class="method-step"><b>STEP 3</b><div><strong>완성 형태를 보여줍니다</strong><p>표, 개요, 7분 원고, 담당자·기한 목록처럼 실제 사용할 결과물의 모양을 지정합니다.</p></div></div>
+            <div class="method-step"><b>STEP 4</b><div><strong>검증 단계를 붙입니다</strong><p>불확실한 내용, 확인이 필요한 인용, 빠진 관점, 목회자 최종 판단 항목을 별도로 출력시킵니다.</p></div></div>
+          </div>
+          <aside class="formula">
+            <div class="formula-head"><span>MINISTRY PROMPT FORMULA</span><strong>C.L.E.A.R + S</strong></div>
+            <div class="formula-body">
+              <div class="formula-row"><em>C</em><b>Context</b><span>상황·대상·배경</span></div>
+              <div class="formula-row"><em>L</em><b>Lens</b><span>관점·신학적 범위</span></div>
+              <div class="formula-row"><em>E</em><b>Evidence</b><span>사용할 자료·근거</span></div>
+              <div class="formula-row"><em>A</em><b>Action</b><span>수행할 구체 작업</span></div>
+              <div class="formula-row"><em>R</em><b>Result</b><span>출력 형식·길이</span></div>
+              <div class="formula-row"><em>S</em><b>Safety</b><span>금지·검증·승인</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="prompts" class="surface">
+      <div class="shell">
+        <div class="section-head">
+          <div class="fusion-rule"></div>
+          <p class="eyebrow">READY-TO-USE PROMPTS</p>
+          <h2>목회 현장에 바로 쓰는 프롬프트</h2>
+          <p>대괄호 안의 내용을 교회 상황에 맞게 바꾸세요. 각 프롬프트는 초안 생성과 검증 요청을 한 흐름으로 묶었습니다.</p>
+        </div>
+        <div class="prompt-filter" role="group" aria-label="프롬프트 분류">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="filter-btn" type="button" data-filter="sermon" aria-pressed="false">설교·성경연구</button>
+          <button class="filter-btn" type="button" data-filter="meeting" aria-pressed="false">회의·행정</button>
+          <button class="filter-btn" type="button" data-filter="education" aria-pressed="false">교육·소그룹</button>
+          <button class="filter-btn" type="button" data-filter="communication" aria-pressed="false">소통·콘텐츠</button>
+        </div>
+        <div class="prompts">
+          <article class="prompt-card" data-category="sermon">
+            <div class="prompt-top"><div><span class="label">설교 · 본문 연구</span><h3>본문 관찰에서 설교 방향까지</h3></div><button class="copy-btn" type="button">복사</button></div>
+            <p class="prompt-preview">주해와 적용을 성급히 섞지 않고, 확인 항목까지 분리하는 연구용 프롬프트입니다.</p>
+            <details><summary>전체 프롬프트 보기</summary><pre class="prompt-text">권장 사용: ChatGPT Work · GPT‑6.2 Astra
+
+[Context]
+나는 [교단/교회 맥락]의 목회자이며, [대상]에게 [본문]으로 설교를 준비한다.
+
+[Lens]
+본문 자체의 문맥, 문학적 구조, 성경 전체의 흐름을 우선하라. 특정 신학적 쟁점은 하나의 결론으로 단정하지 말고 주요 견해를 구분하라.
+
+[Evidence]
+내가 제공하는 본문과 참고자료만 확정 근거로 사용하라. 원어·역사 배경·주석가 인용은 확인 가능한 출처가 없으면 “추가 확인 필요”라고 표시하라.
+
+[Action]
+1) 반복·대조·전환을 관찰하고 2) 핵심 주장 후보 3개를 제시하며 3) 오늘의 청중에게 연결되는 질문을 만들라. 4) 본문의 의도와 무관한 적용 가능성은 따로 경고하라.
+
+[Result]
+① 본문 구조표 ② 핵심 메시지 후보 3개 ③ 적용 질문 5개 ④ 설교 개요 2안 ⑤ 확인이 필요한 사실·인용 목록 순서로 작성하라.
+
+[Safety]
+성경 구절을 만들어내지 말고, 목회자의 최종 해석과 설교 책임을 대신하지 말라. 확실하지 않은 내용은 확실한 것처럼 쓰지 말라.</pre></details>
+          </article>
+
+          <article class="prompt-card" data-category="sermon">
+            <div class="prompt-top"><div><span class="label">설교 · 검수</span><h3>설교 원고 무결성 점검</h3></div><button class="copy-btn" type="button">복사</button></div>
+            <p class="prompt-preview">본문 충실성, 논리, 인용, 청중 배려를 따로 확인하는 최종 검수용입니다.</p>
+            <details><summary>전체 프롬프트 보기</summary><pre class="prompt-text">권장 사용: ChatGPT Work · GPT‑6.2 Astra
+
+다음 설교 원고를 “대필”하지 말고 검수하라.
+
+[원고]
+[여기에 설교 원고 붙여넣기]
+
+다음 기준으로 점검하라.
+1. 본문에서 직접 확인되는 주장과 해석·적용을 구분
+2. 앞뒤 문맥에서 벗어날 수 있는 문장 표시
+3. 인용문·통계·역사 사실 중 출처 확인이 필요한 항목 목록화
+4. 논리적 비약, 반복, 설명이 부족한 연결 지점 표시
+5. 상처받은 사람, 새신자, 비신자에게 오해될 수 있는 표현 제안
+6. 핵심 메시지를 흐리는 문단 3개 이내 표시
+
+출력은 [유지할 강점] [중요 수정] [사실 확인] [청중 배려] [목회자가 최종 판단할 질문]으로 나눠라. 원문을 임의로 전면 수정하지 말고, 수정 제안에는 이유를 붙여라.</pre></details>
+          </article>
+
+          <article class="prompt-card" data-category="meeting">
+            <div class="prompt-top"><div><span class="label">회의 · 실행</span><h3>회의 기록을 실행 계획으로</h3></div><button class="copy-btn" type="button">복사</button></div>
+            <p class="prompt-preview">결정, 미결, 담당자, 기한을 분리해 후속 실행이 빠지지 않게 합니다.</p>
+            <details><summary>전체 프롬프트 보기</summary><pre class="prompt-text">권장 사용: ChatGPT Work · GPT‑6.2 Sol
+
+다음 회의 기록을 정리하라.
+
+[회의 정보]
+회의명: [ ] / 날짜: [ ] / 참석자: [ ]
+
+[원문 기록]
+[회의 메모 또는 전사 내용]
+
+원칙:
+- 원문에 없는 결정을 만들어내지 않는다.
+- 사람 이름, 날짜, 금액이 불분명하면 “확인 필요”로 표시한다.
+- 민감한 개인 상담 내용은 요약하지 말고 별도 비공개 처리 항목으로 표시한다.
+
+출력:
+1. 5문장 핵심 요약
+2. 확정된 결정사항 표: 내용 / 담당 / 기한 / 완료 기준
+3. 미결사항 표: 쟁점 / 필요한 정보 / 다음 논의 시점
+4. 참석자별 후속 과제
+5. 다음 회의 안건 초안
+6. 외부 공유 전에 사람이 확인할 항목</pre></details>
+          </article>
+
+          <article class="prompt-card" data-category="meeting">
+            <div class="prompt-top"><div><span class="label">행정 · 기획</span><h3>교회 행사 운영 계획 만들기</h3></div><button class="copy-btn" type="button">복사</button></div>
+            <p class="prompt-preview">행사의 목적을 중심에 두고 일정·역할·위험·소통을 하나로 정리합니다.</p>
+            <details><summary>전체 프롬프트 보기</summary><pre class="prompt-text">권장 사용: ChatGPT Work · GPT‑6.2 Sol
+
+[Context]
+[행사명], [날짜], [대상], 예상 인원 [ ], 예산 [ ], 장소 [ ]인 교회 행사를 준비한다.
+
+[Goal]
+행사의 목회적 목적은 [ ]이며, 참여자가 행사 후 [어떤 변화/행동]에 이르기를 바란다.
+
+[Action]
+준비 시작일부터 행사 후 7일까지의 운영안을 설계하라. 프로그램을 늘리기보다 목적에 직접 기여하는 요소를 우선하라.
+
+[Result]
+① 주차별 일정 ② 역할·담당 RACI 표 ③ 예산 항목 ④ 현장 동선 ⑤ 안전·개인정보·아동보호 위험 ⑥ 참가자 안내문 ⑦ 행사 후 평가 질문으로 작성하라.
+
+[Safety]
+확정되지 않은 업체·비용·법적 요구를 사실처럼 쓰지 말라. 아동·청소년, 식품, 이동, 사진 촬영과 관련한 동의·안전 항목은 별도 확인 목록으로 표시하라.</pre></details>
+          </article>
+
+          <article class="prompt-card" data-category="education">
+            <div class="prompt-top"><div><span class="label">교육 · 소그룹</span><h3>세대별 소그룹 교안 설계</h3></div><button class="copy-btn" type="button">복사</button></div>
+            <p class="prompt-preview">지식 전달보다 참여자의 경험과 대화를 연결하는 60분 교안입니다.</p>
+            <details><summary>전체 프롬프트 보기</summary><pre class="prompt-text">권장 사용: ChatGPT Work · GPT‑6.2 Sol
+
+[Context]
+대상은 [연령/신앙 연차/인원]이며, 주제는 [ ], 핵심 본문은 [ ]이다. 모임 시간은 [60분]이다.
+
+[Action]
+강의식 설명을 20분 이하로 제한하고, 참여자가 자신의 경험을 안전하게 성찰하도록 교안을 설계하라. 답을 강요하거나 사적인 고백을 압박하지 말라.
+
+[Result]
+1. 학습 목표 2개
+2. 도입 활동 10분
+3. 본문 관찰 질문 4개
+4. 핵심 설명 15분 개요
+5. 삶의 적용 대화 20분
+6. 선택 가능한 개인 실천
+7. 인도자 주의사항과 예상 질문
+8. 다음 모임 전 후속 메시지
+
+[Safety]
+본문 밖의 내용을 성경의 직접 명령처럼 표현하지 말라. 정신건강·학대·가정폭력 등 전문 지원이 필요한 주제가 나오면 영적 조언만으로 해결하지 말고 적절한 전문 도움 연결을 안내하라.</pre></details>
+          </article>
+
+          <article class="prompt-card" data-category="communication">
+            <div class="prompt-top"><div><span class="label">소통 · 콘텐츠</span><h3>한 편의 설교를 주간 콘텐츠로</h3></div><button class="copy-btn" type="button">복사</button></div>
+            <p class="prompt-preview">설교의 의미를 과장하지 않고 카드·문자·소그룹 질문으로 재구성합니다.</p>
+            <details><summary>전체 프롬프트 보기</summary><pre class="prompt-text">권장 사용: ChatGPT Work · GPT‑6.2 Sol
+
+다음 설교 원고를 교회 주간 소통 콘텐츠로 재구성하라.
+
+[설교 원고]
+[붙여넣기]
+
+[Audience]
+교인 구성: [ ] / 주 사용 채널: [카카오톡·인스타그램·주보 등]
+
+[Result]
+1. 90자 이내 핵심 요약 2개
+2. 카드뉴스 6장 구성: 장별 제목과 2문장 본문
+3. 소그룹 나눔 질문 4개
+4. 월요일 아침 묵상 메시지 1개
+5. 실천을 강요하지 않는 한 주의 초대 문장 2개
+
+[Rules]
+- 설교 원문에 없는 간증·사례·약속을 만들지 않는다.
+- 자극적인 제목으로 본문의 의미를 왜곡하지 않는다.
+- 성경 구절 표기를 다시 확인할 항목을 별도 표시한다.
+- 카드뉴스 문장은 스마트폰에서 한눈에 읽히도록 짧게 쓴다.
+- 최종 출력 마지막에 “목회자 확인 체크리스트”를 붙인다.</pre></details>
+          </article>
+
+          <article class="prompt-card" data-category="communication">
+            <div class="prompt-top"><div><span class="label">이미지 · 홍보</span><h3>절기 카드뉴스 이미지 제작</h3></div><button class="copy-btn" type="button">복사</button></div>
+            <p class="prompt-preview">Images 2.6의 편집 일관성을 활용하되, 공식 로고와 실제 텍스트는 생성 후 별도로 조판합니다.</p>
+            <details><summary>전체 프롬프트 보기</summary><pre class="prompt-text">권장 사용: ChatGPT Images 2.6
+
+[Context]
+교회 [절기/행사명] 카드뉴스에 사용할 대표 이미지를 만든다. 대상은 [ ], 핵심 정서는 [소망/회복/감사 등]이다.
+
+[Visual Direction]
+- 밝고 깨끗한 흰색 공간을 중심으로 한다.
+- 한국 교회의 실제 현장, 사람의 손과 기록, 펼쳐진 성경, 자연광을 우선한다.
+- 마젠타에서 바이올렛, 블루로 이어지는 부드러운 빛은 화면의 2~5%만 사용한다.
+- 기술보다 사람과 목회 현장이 중심에 보이게 한다.
+
+[Composition]
+세로형 4:5 비율. 제목이 들어갈 왼쪽 또는 위쪽에 충분한 여백을 두고, 핵심 피사체는 반대편에 배치한다. 같은 구도를 유지한 채 분위기만 다른 3가지 안을 만든다.
+
+[Do Not]
+이미지 안에 한글 문구나 가짜 로고를 만들지 말라. 사이버펑크, 네온 공간, 로봇, AI 두뇌 회로, 과한 빛 번짐, 강한 그림자를 사용하지 말라.
+
+[Final]
+이미지를 만든 뒤 ① 선택한 구도 이유 ② 실제 로고 삽입 위치 ③ 제목 안전 영역 ④ 모바일 크롭 주의점을 짧게 설명하라.</pre></details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="shell">
+        <div class="section-head">
+          <div class="fusion-rule"></div>
+          <p class="eyebrow">HUMAN-CENTERED MINISTRY</p>
+          <h2>속도보다 먼저 지켜야 할 기준</h2>
+        </div>
+        <div class="guardrail">
+          <blockquote class="guardrail-quote">“AI는 초안을 만들 수 있지만, 목회적 책임·관계·분별의 주체가 될 수는 없습니다.”</blockquote>
+          <ul class="checklist">
+            <li><strong>개인정보 최소화</strong><br>상담, 건강, 가정, 재정, 아동 정보는 원문 그대로 입력하지 않고 익명화·요약합니다.</li>
+            <li><strong>성경과 인용 직접 확인</strong><br>구절, 원어, 통계, 저자 문장은 사용 전에 원문과 신뢰할 수 있는 출처를 확인합니다.</li>
+            <li><strong>AI 초안임을 내부에 표시</strong><br>팀이 결과물의 상태를 알 수 있도록 초안·검수 중·승인 완료를 구분합니다.</li>
+            <li><strong>사람이 최종 승인</strong><br>설교, 상담 안내, 대외 공지, 교리 교육, 개인정보 관련 문서는 담당 목회자가 승인합니다.</li>
+            <li><strong>연결 권한을 좁게</strong><br>앱·폴더·화면 접근은 작업에 필요한 최소 범위로 주고, 외부 전송 전 확인 단계를 둡니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="surface">
+      <div class="shell">
+        <div class="section-head">
+          <div class="fusion-rule"></div>
+          <p class="eyebrow">30-DAY ACTION PLAN</p>
+          <h2>파트너 교회를 위한 4주 실행안</h2>
+          <p>한 달 동안 한 가지 사역을 안전하게 실험하고, 결과가 좋을 때만 다음 업무로 넓힙니다.</p>
+        </div>
+        <div class="roadmap">
+          <article class="week"><span class="num">WEEK 01</span><h3>선정</h3><p>반복 빈도가 높고 개인정보 위험이 낮은 업무 하나를 고릅니다.</p><strong>산출물 · 적용 업무 1개와 성공 기준</strong></article>
+          <article class="week"><span class="num">WEEK 02</span><h3>표준화</h3><p>기존 자료와 좋은 예시를 모아 C.L.E.A.R+S 프롬프트를 만듭니다.</p><strong>산출물 · 프롬프트 v1과 검수표</strong></article>
+          <article class="week"><span class="num">WEEK 03</span><h3>시범 운영</h3><p>담당자 2명이 같은 업무에 사용하고 시간·오류·수정량을 기록합니다.</p><strong>산출물 · 전후 비교와 위험 기록</strong></article>
+          <article class="week"><span class="num">WEEK 04</span><h3>개선·공유</h3><p>좋았던 지시와 실패 사례를 반영해 팀용 템플릿으로 확정합니다.</p><strong>산출물 · 프롬프트 v2와 운영 원칙</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="shell">
+        <div class="section-head">
+          <div class="fusion-rule"></div>
+          <p class="eyebrow">OFFICIAL SOURCES</p>
+          <h2>확인에 사용한 공식 자료</h2>
+          <p>업데이트는 요금제·지역·관리자 설정에 따라 순차 적용될 수 있습니다. 실제 계정에서 제공 여부를 확인하세요.</p>
+        </div>
+        <div class="source-list">
+          <a class="source-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noreferrer"><span class="icon">01</span><span><strong>ChatGPT Release Notes</strong><small>GPT‑6.2, ChatGPT Space, Images 2.6 등 11월 공식 업데이트</small></span><span class="arrow">↗</span></a>
+          <a class="source-link" href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noreferrer"><span class="icon">02</span><span><strong>Introducing GPT‑6.2 Astra and Sol</strong><small>전문 작업 성능, 모델 역할, 효율성과 제공 범위</small></span><span class="arrow">↗</span></a>
+          <a class="source-link" href="https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol" target="_blank" rel="noreferrer"><span class="icon">03</span><span><strong>GPT‑6.2 in ChatGPT Work</strong><small>Astra와 Sol 선택법, Work에서의 대표 사용 사례</small></span><span class="arrow">↗</span></a>
+          <a class="source-link" href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noreferrer"><span class="icon">04</span><span><strong>ChatGPT Work and Codex</strong><small>Chat과 Work의 차이, 모델 선택과 작업 방식</small></span><span class="arrow">↗</span></a>
+        </div>
+        <p class="disclosure"><strong>읽는 법:</strong> “11월 핵심 변화”는 공식 발표 요약이며, “12월 방향”과 “목회 적용”은 해당 변화에 기반한 목회 AI 연구소의 실무 제안입니다. 12월 미발표 기능을 예측하거나 확정적으로 서술하지 않았습니다.</p>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="shell cta-box">
+        <div><p class="eyebrow">START SMALL, REVIEW TOGETHER</p><h2>한 사역, 한 프롬프트부터 시작하세요.</h2><p>이번 주 반복 업무 하나를 골라 4주 실행안을 적용해 보세요.</p></div>
+        <a class="btn" href="#prompts">프롬프트 선택하기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <div><strong>목회 AI 연구소</strong><br>기술보다 사람, 자동화보다 책임 있는 목회 적용</div>
+      <div>Partner Brief · 2026.11.30<br>MINISTRY AI LAB — SOFT FUSION</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">프롬프트를 복사했습니다.</div>
+  <script>
+    const progress = document.getElementById('progress');
+    const toast = document.getElementById('toast');
+    const updateProgress = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    };
+    document.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const text = button.closest('.prompt-card').querySelector('.prompt-text').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (error) {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+        button.textContent = '복사됨';
+        button.classList.add('copied');
+        toast.classList.add('show');
+        setTimeout(() => {
+          button.textContent = '복사';
+          button.classList.remove('copied');
+          toast.classList.remove('show');
+        }, 1800);
+      });
+    });
+
+    const filters = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.prompt-card');
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        cards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

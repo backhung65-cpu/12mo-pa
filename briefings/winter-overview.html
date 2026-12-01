@@ -1,0 +1,365 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AI 목회 브리핑 2026 겨울</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 한 줄 읽기 폭의 리포트, 섹션별 타임라인/표/체크리스트. 대림절 보라를 강조색으로 */
+:root{
+  --bg:#f7f6fa; --surface:#ffffff; --fg:#1d1a26; --muted:#5d5870; --line:#dcd8e6;
+  --accent:#5b3a8c; --accent-soft:#ece5f6; --rose:#a8456b; --rose-soft:#f8e8ef;
+  --ok:#2f7a55; --warn:#a2650c; --warn-soft:#fbf0dd;
+  --f-display:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15131b; --surface:#1e1b27; --fg:#ebe8f2; --muted:#a6a0b8; --line:#34303f;
+  --accent:#b99be6; --accent-soft:#2b2340; --rose:#e48bad; --rose-soft:#3a2230;
+  --ok:#6fcf9b; --warn:#e8b25a; --warn-soft:#3a2d17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15131b; --surface:#1e1b27; --fg:#ebe8f2; --muted:#a6a0b8; --line:#34303f;
+  --accent:#b99be6; --accent-soft:#2b2340; --rose:#e48bad; --rose-soft:#3a2230;
+  --ok:#6fcf9b; --warn:#e8b25a; --warn-soft:#3a2d17; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.75 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,2.8rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:800;margin-bottom:6px}
+h3{font-size:1.12rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:grid;gap:14px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.lede{color:var(--muted);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted)}
+.advent{display:flex;gap:6px;align-items:center}
+.advent i{width:12px;height:20px;border-radius:3px 3px 2px 2px;background:var(--line);display:inline-block}
+.advent i.on{background:var(--accent)} .advent i.rose{background:var(--rose-soft);border:1px solid var(--rose)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+nav a{font-size:.88rem;text-decoration:none;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);background:var(--surface)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-top:48px;display:grid;gap:18px}
+.sub{color:var(--muted);max-width:65ch}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.key{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;align-content:start}
+.key b{font-family:var(--f-display);font-size:1.05rem}
+.key span{font-size:.92rem;color:var(--muted)}
+.key .tag{font-family:var(--f-mono);font-size:.72rem;color:var(--accent);letter-spacing:.05em}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);display:grid;gap:14px}
+.tl li{position:relative;padding-left:20px;display:grid;grid-template-columns:5.2rem 1fr;gap:4px 14px;min-width:0}
+.tl li::before{content:"";position:absolute;left:-6px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl .d{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);padding-top:2px}
+.tl .t{min-width:0}
+.tl .t b{display:block}
+.tl .t small{color:var(--muted);font-size:.9rem}
+@media (max-width:520px){.tl li{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.box ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.box li{font-size:.95rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.05em;color:var(--muted);font-weight:500;background:var(--accent-soft)}
+tr:last-child td{border-bottom:0}
+td.d{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500;white-space:nowrap}
+.pill.fix{background:var(--accent-soft);color:var(--accent)}
+.pill.est{background:var(--warn-soft);color:var(--warn)}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{padding:14px 0;border-top:2px solid var(--accent);display:grid;gap:4px}
+.stat .n{font-family:var(--f-display);font-size:1.9rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .l{font-size:.88rem;color:var(--muted)}
+.prep{display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;padding:14px 0;font-family:var(--f-display);font-weight:600;font-size:1.05rem;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .k{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);min-width:2.2rem}
+summary::after{content:"+";margin-left:auto;color:var(--muted)}
+details[open] summary::after{content:"−"}
+details ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+details p{color:var(--muted);margin-bottom:8px}
+.weeks{display:grid;gap:10px}
+.week{display:grid;grid-template-columns:8.5rem 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.week.xmas{border-color:var(--rose)}
+.week .w{display:grid;gap:2px}
+.week .w b{font-family:var(--f-display)}
+.week .w span{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.week ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.week label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:.95rem}
+.week input{margin-top:.45em;accent-color:var(--accent)}
+@media (max-width:560px){.week{grid-template-columns:1fr}}
+.sermon{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sermon .box b{font-family:var(--f-display)}
+.sermon .ref{font-family:var(--f-mono);font-size:.8rem;color:var(--rose)}
+.sermon p{font-size:.93rem;color:var(--muted)}
+.sources ol{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+.sources a{word-break:break-all}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">목회자를 위한 AI 브리핑 · 2026년 11월 30일 기준</div>
+  <h1>11월 AI 근황, 12월 전망, 그리고 교회가 준비할 것</h1>
+  <p class="lede">한 달 사이 OpenAI·구글·앤트로픽이 모두 새 모델을 냈고, AI는 '대답하는 도구'에서 '일을 대신 처리하는 에이전트'로 넘어가고 있습니다. 성도들은 이미 목사님보다 AI에게 먼저 묻고 있습니다. 대림절 4주 동안 무엇을 점검하고 어떻게 말씀으로 응답할지 정리했습니다.</p>
+  <div class="meta">
+    <span class="advent" aria-label="대림절 1주 진행 중"><i class="on"></i><i></i><i class="rose"></i><i></i> 대림절 1주 (11/29 시작)</span>
+    <span>성탄 12/25 (금)</span>
+    <span>송구영신 12/31 (목)</span>
+  </div>
+  <nav aria-label="목차">
+    <a href="#summary">한눈에</a><a href="#nov">11월 근황</a><a href="#dec">12월 전망</a><a href="#church">교회 현황</a><a href="#prep">목회적 대비</a><a href="#plan">12월 실행표</a><a href="#sermon">대림절 설교 연결</a><a href="#sources">출처</a>
+  </nav>
+</header>
+
+<section id="summary">
+  <div class="eyebrow">Summary</div>
+  <h2>한눈에 보는 다섯 가지</h2>
+  <div class="keys">
+    <div class="key"><span class="tag">모델 경쟁</span><b>빅3가 3주 안에 모두 신모델</b><span>Claude Fable 5.2(11/9), Gemini 4 Carbon(11/10)·Neon(11/18), GPT-6.2(11/17). 성능은 오르고 값은 내려가는 추세.</span></div>
+    <div class="key"><span class="tag">에이전트</span><b>"대신 해주는 AI"가 일상으로</b><span>한국은 챗GPT 에이전트 '닷츠' 이용 세계 3위. 12월 네이버·카카오도 예약·결제형 에이전트 출시.</span></div>
+    <div class="key"><span class="tag">산업 격변</span><b>사상 최대 IPO와 CEO 스캔들</b><span>앤트로픽 상장(11/19, 813억 달러). 엔비디아 젠슨 황 사임 후 11일 만에 복귀.</span></div>
+    <div class="key"><span class="tag">안전·윤리</span><b>"너무 위험해 공개 못 하는 모델"</b><span>내부 최첨단 모델 일부는 안전하게 공개할 수 없다는 보도. 인간의 주체성 논쟁이 공개적으로 벌어짐.</span></div>
+    <div class="key"><span class="tag">교회</span><b>목회자 80%가 AI 사용, 지침은 드묾</b><span>성도는 지도를 원하지만 준비됐다고 느끼는 목회자는 12%(미국 바나). 교회 AI 지침 마련이 시급.</span></div>
+  </div>
+</section>
+
+<section id="nov">
+  <div class="eyebrow">November 2026</div>
+  <h2>11월 AI 근황</h2>
+  <p class="sub">주요 회사 공식 발표와 언론 보도를 날짜순으로 정리했습니다. 목회 현장과 관련이 큰 것 위주입니다.</p>
+
+  <h3>새 모델 출시</h3>
+  <ol class="tl">
+    <li><span class="d">11.09</span><div class="t"><b>앤트로픽 Claude Fable 5.2 · Mythos 5.2</b><small>복잡한 추론·연구·장기 작업용 최상위 모델. 이전보다 20% 저렴. Mythos는 보안·생명과학 검증 기관 전용.</small></div></li>
+    <li><span class="d">11.10</span><div class="t"><b>구글 Gemini 4 Carbon 정식 출시</b><small>구글의 가장 강력한 모델. 11/12에는 빠르고 저렴한 Gemini 4 Hydrogen(무료 등급 포함)도 공개.</small></div></li>
+    <li><span class="d">11.16</span><div class="t"><b>알리바바 Qwen4-Max</b><small>중국 최대급 모델. API로만 제공.</small></div></li>
+    <li><span class="d">11.17</span><div class="t"><b>OpenAI GPT-6.2 Astra · Sol</b><small>챗GPT·API에 동시 적용. 최상위 Astra는 이전 대비 20% 저렴, Sol은 일상 업무용. 같은 날 마이크로소프트 Ignite에서 MAI 코딩·이미지·음성 모델 공개.</small></div></li>
+    <li><span class="d">11.18</span><div class="t"><b>구글 Gemini 4 Neon</b><small>중간급 모델. Gemini 앱 Pro·Ultra 구독자에게 제공.</small></div></li>
+    <li><span class="d">11.19</span><div class="t"><b>구글 Genie 4 · OpenAI GPT-Live-1.1</b><small>소리와 함께 상호작용 영상을 만드는 '월드 모델', 다국어 실시간 음성 대화 개선.</small></div></li>
+  </ol>
+
+  <div class="cols">
+    <div class="box">
+      <h3>산업 · 경제</h3>
+      <ul>
+        <li><b>앤트로픽 나스닥 상장(11/19)</b>: 813억 달러 조달, 역대 최대 IPO. 11/25에는 주가가 공모가 아래로 하락.</li>
+        <li><b>엔비디아 젠슨 황 사임(11/12)</b>: 사생활 문제와 중국 첩보 의혹으로 물러났다가 11일 만에 복귀.</li>
+        <li><b>OpenAI 기업가치 1.25조 달러</b>로 110억 달러 신규 투자 유치 보도.</li>
+        <li>기업용 AI 시장에서는 앤트로픽이 OpenAI를 앞섰다는 분석(포브스).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>안전 · 윤리 논쟁</h3>
+      <ul>
+        <li><b>"공개하기엔 위험한 모델"(11/24, Axios)</b>: 앤트로픽·OpenAI 직원들이 일부 내부 모델은 안전하게 출시할 수 없다고 본다는 보도.</li>
+        <li><b>다리오 아모데이(11/25)</b>: "효율을 위해 인간의 정당성과 자기결정권을 희생해선 안 된다."</li>
+        <li><b>앤트로픽(11/30)</b>: 새 최첨단 모델을 차세대 AI 개발에 쓰기 전에 대기 기간을 두겠다고 발표.</li>
+        <li>구글 딥마인드 수장: 최근 성능 향상은 "AI가 스스로 이룬 것". 초지능 도래 시점을 앞당기는 전망도 나옴.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>한국 · 일상 변화</h3>
+      <ul>
+        <li><b>챗GPT 4주년(11/30)</b>: 한국 모바일 월간 이용자 약 1,876만 명(전년 대비 +43.8%), 1인당 월 163분 사용.</li>
+        <li>한국은 개인 AI 에이전트 '닷츠' 주간 이용자 <b>세계 3위</b>, Pro 구독 세계 5위권.</li>
+        <li>음성 대화 시간 2배 증가, 문서 분석·번역 활용이 많음.</li>
+        <li>시그널 메신저가 AI 에이전트의 대화 열람을 기본 차단. 직원 계정을 빌려 돌아가는 기업용 AI 에이전트 보안 문제도 지적됨.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="dec">
+  <div class="eyebrow">December 2026</div>
+  <h2>12월 예상 업데이트</h2>
+  <p class="sub">회사가 공식 발표한 일정은 <span class="pill fix">확정</span>, 과거 출시 주기로 추정한 것은 <span class="pill est">추정</span>으로 구분했습니다.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>날짜</th><th>내용</th><th>구분</th><th>교회에 미치는 영향</th></tr></thead>
+      <tbody>
+        <tr><td class="d">12.01</td><td>구글 Gemini 4 Carbon·Argon API 가격 2배 인상, 구형 Gemini 2.5 자동 전환</td><td><span class="pill fix">확정</span></td><td>교회 앱·챗봇을 API로 운영 중이면 비용 재확인</td></tr>
+        <tr><td class="d">12.11</td><td>OpenAI GPT-5 계열·o3 API 종료(대체: GPT-6.1 Sol)</td><td><span class="pill fix">확정</span></td><td>외부 업체 개발 서비스가 구형 모델을 쓰는지 확인</td></tr>
+        <tr><td class="d">12월 중</td><td>네이버 통합 AI 에이전트 앱(쇼핑·예약·결제 대행) 출시 목표</td><td><span class="pill fix">발표</span></td><td>성도들이 일상 결정을 AI에 맡기는 경험이 급증</td></tr>
+        <tr><td class="d">12월 중</td><td>카카오 '카나나 스페이스' 카톡 내 AI 비공개 베타, PC 에이전트 '칸바스' 연내 출시, 광고주용 'AI 크루' 베타</td><td><span class="pill fix">발표</span></td><td>단톡방·교회 공지 환경에 AI 기능 유입</td></tr>
+        <tr><td class="d">12월 중순</td><td>마이크로소프트 보안 모델 MAI Cyber 2 Flash 제품 탑재</td><td><span class="pill fix">발표</span></td><td>직접 영향 적음</td></tr>
+        <tr><td class="d">~12.03</td><td>DeepSeek V4.2 Flash, MiniMax 신모델</td><td><span class="pill est">추정</span></td><td>저가 모델 확산</td></tr>
+        <tr><td class="d">~12.10</td><td>xAI Grok 4.8, 메타 Muse Spark 1.4, Qwen 4 Flash</td><td><span class="pill est">추정</span></td><td>SNS(페이스북·인스타·X) 속 AI 기능 강화</td></tr>
+        <tr><td class="d">~12.16</td><td>구글 Gemini 4.1 계열</td><td><span class="pill est">추정</span></td><td>안드로이드폰·구글 앱 AI 기능 갱신</td></tr>
+        <tr><td class="d">~12.21</td><td>앤트로픽 Claude Opus 5.6, 미스트랄 신모델</td><td><span class="pill est">추정</span></td><td>설교 연구·문서 작업 도구 성능 향상</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>읽는 법.</b> '추정' 항목은 공식 발표가 아니라 출시 추적 사이트가 과거 주기로 계산한 예상일입니다. 연말 휴가 시즌과 최근의 '안전 때문에 출시를 늦추는' 흐름 때문에 미뤄질 가능성이 큽니다. 큰 그림은 분명합니다. 12월에는 새 모델보다 <b>에이전트(대신 예약·결제·처리하는 AI)</b>가 한국 일상에 본격적으로 들어옵니다.</div>
+</section>
+
+<section id="church">
+  <div class="eyebrow">Church &amp; AI</div>
+  <h2>교회는 지금 어디에 있나</h2>
+  <div class="stats">
+    <div class="stat"><span class="n">79.9%</span><span class="l">한국 목회자 생성형 AI 사용 경험 (2023년 40.7%)<br>목회데이터연구소</span></div>
+    <div class="stat"><span class="n">81.3%</span><span class="l">사용 목회자 중 설교·강의 자료 준비에 활용<br>목회데이터연구소</span></div>
+    <div class="stat"><span class="n">94%</span><span class="l">미국 목회자 중 "교회 AI 지침이 필요하다"<br>바나 2026</span></div>
+    <div class="stat"><span class="n">5곳 중 1곳</span><span class="l">실제로 AI 지침이 있는 교회<br>바나 2026</span></div>
+    <div class="stat"><span class="n">12%</span><span class="l">성도에게 AI 지도를 할 준비가 됐다는 목회자 (성도 3명 중 1명은 원함)<br>바나</span></div>
+    <div class="stat"><span class="n">51%</span><span class="l">"AI를 신앙인으로서 어떻게 대해야 하나" 질문을 받아본 목회자<br>Aligned Church</span></div>
+  </div>
+  <p class="sub">목회데이터연구소는 AI에게 먼저 묻고 그 답을 말씀과 공동체 안에서 분별하는 성도를 <b>'프롬프트 크리스천'</b>이라 부릅니다. 미국 조사에서는 그리스도인 3명 중 1명이 AI의 영적 조언을 목회자만큼 신뢰한다고 답했습니다. 교회 출석과 신앙 정체성이 분리되는 '크리스천 디커플링' 흐름과 겹치면서, AI가 사실상 '두 번째 목회자'가 되어가고 있습니다.</p>
+</section>
+
+<section id="prep">
+  <div class="eyebrow">Pastoral Response</div>
+  <h2>목회적 대비 방법</h2>
+  <p class="sub">위 흐름을 바탕으로 정리한 실천 제안입니다. 항목을 눌러 펼쳐 보세요.</p>
+  <div class="prep">
+    <details open>
+      <summary><span class="k">A</span>설교자 자신: AI는 연구 조수, 설교자는 사람</summary>
+      <p>AI 사용 자체보다 순서와 주도권이 중요합니다.</p>
+      <ul>
+        <li><b>본문 묵상과 기도를 먼저</b> 하고, AI는 그 다음에 배경 연구·자료 정리·초안 점검에 씁니다.</li>
+        <li>AI가 낸 원어 해석, 인용문, 통계, 예화는 <b>반드시 원자료로 확인</b>합니다. 그럴듯한 가짜 인용이 가장 흔한 실수입니다.</li>
+        <li>AI로 만든 설교문을 그대로 읽지 않습니다. 성도의 얼굴과 교회의 사정을 아는 것은 목회자뿐입니다.</li>
+        <li>AI를 썼다면 필요할 때 <b>밝힐 수 있는 수준</b>으로만 씁니다. 감춰야 하는 사용이라면 멈출 신호입니다.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="k">B</span>교회 AI 사용 지침 만들기 (12월 당회 안건)</summary>
+      <p>완벽할 필요 없이 한 장짜리로 시작하면 됩니다. 2027년 목회계획에 넣으세요.</p>
+      <ul>
+        <li><b>허용</b>: 행정 문서, 번역, 주보 교정, 교육자료 초안, 일정 정리.</li>
+        <li><b>주의</b>: 설교·기도문·상담 답변은 사람이 최종 작성하고 책임집니다.</li>
+        <li><b>금지</b>: 성도의 이름·연락처·상담 내용·건강 정보를 AI에 입력하지 않습니다. 일부 최신 모델은 대화 기록을 30일간 보관합니다.</li>
+        <li><b>계정</b>: 교역자 개인 계정을 교회 업무 에이전트에 연결하지 않습니다. 교회 공용 계정과 결제 승인 절차를 따로 둡니다.</li>
+        <li><b>공개</b>: AI로 만든 이미지·영상·글은 주보와 SNS에 'AI 활용' 표기를 합니다.</li>
+        <li><b>점검</b>: 6개월마다 지침을 다시 봅니다. 기술 변화가 한 달 단위입니다.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="k">C</span>성도 교육: '프롬프트 크리스천'을 분별하는 크리스천으로</summary>
+      <p>막는 것보다 분별하는 법을 가르치는 편이 현실적입니다.</p>
+      <ul>
+        <li>"AI가 이렇게 말하던데요"라는 질문을 환영하고, 함께 성경으로 확인하는 모습을 보여 줍니다.</li>
+        <li>성탄 전후 소그룹용 1회 교재: AI 답변을 볼 때 묻는 세 가지 질문 (출처는? 성경과 맞나? 공동체와 나눴나?).</li>
+        <li>AI는 내 말에 맞장구치도록 만들어졌다는 점을 알려 줍니다. 듣기 좋은 답이 곧 옳은 답은 아닙니다.</li>
+        <li>12월 네이버·카카오 에이전트 출시에 맞춰 <b>결제·예약을 AI에 맡길 때 매번 직접 승인</b>하도록 어르신 성도께 안내합니다.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="k">D</span>돌봄: 연말 외로움을 AI가 아닌 공동체가 채우도록</summary>
+      <ul>
+        <li>연말은 외로움이 깊어지는 시기입니다. 혼자 사는 성도, 어르신, 청년 1인 가구를 우선 심방 대상으로 정합니다.</li>
+        <li>AI와의 대화가 길어진 성도를 정죄하지 말고, 그 대화가 채워 주던 필요(들어 줄 누군가)를 교회가 채웁니다.</li>
+        <li>AI 음성 대화가 1년 새 2배로 늘었습니다. 전화 한 통, 손편지 한 장의 무게가 더 커졌습니다.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="k">E</span>다음세대: AI 네이티브 세대를 위한 교육부 준비</summary>
+      <ul>
+        <li>교사들이 먼저 학생들이 쓰는 AI 도구를 직접 써 보게 합니다.</li>
+        <li>과제·숙제 정직성, AI 친구 앱, 딥페이크 이미지 같은 실제 문제를 겨울 수련회 주제로 다룹니다.</li>
+        <li>'AI를 쓰지 마라'보다 '하나님이 주신 지혜와 책임으로 쓰라'는 청지기 관점을 가르칩니다.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="k">F</span>신학적 성찰: 효율이 아니라 인간됨</summary>
+      <ul>
+        <li>AI 회사 CEO조차 "효율을 위해 인간의 자기결정권을 내줘선 안 된다"고 말합니다. 하나님의 형상으로서의 인간, 책임 있는 선택이라는 주제를 설교할 좋은 시점입니다.</li>
+        <li>"초지능이 곧 온다"는 말이 불안과 기대를 함께 낳습니다. 교회는 기술이 아니라 오실 주님께 소망을 둔다는 대림절의 메시지로 답할 수 있습니다.</li>
+        <li>AI가 '두 번째 목회자'가 될수록, 목회의 본질은 정보 제공이 아니라 <b>함께 있어 주는 것</b>이라는 점이 분명해집니다.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="eyebrow">Action Plan</div>
+  <h2>12월 주간 실행표</h2>
+  <p class="sub">대림절 주일에 맞춘 체크리스트입니다. 체크 표시는 이 브라우저에만 저장됩니다.</p>
+  <div class="weeks">
+    <div class="week"><div class="w"><b>대림 2주</b><span>12.01 – 12.06</span></div><ul>
+      <li><label><input type="checkbox" id="c1"> 교역자·간사별 AI 사용 현황 간단 설문</label></li>
+      <li><label><input type="checkbox" id="c2"> 성도 개인정보가 AI 도구에 들어간 적 없는지 점검</label></li>
+      <li><label><input type="checkbox" id="c3"> 교회 앱·챗봇 외주 업체에 12/1·12/11 모델 변경 영향 문의</label></li></ul></div>
+    <div class="week"><div class="w"><b>대림 3주</b><span>12.07 – 12.13</span></div><ul>
+      <li><label><input type="checkbox" id="c4"> 한 장짜리 교회 AI 사용 지침 초안 작성 (위 B 항목)</label></li>
+      <li><label><input type="checkbox" id="c5"> 당회·운영위원회에 안건 상정</label></li></ul></div>
+    <div class="week"><div class="w"><b>대림 4주</b><span>12.14 – 12.20</span></div><ul>
+      <li><label><input type="checkbox" id="c6"> 주보 칼럼: "AI에게 묻기 전에, 묻고 난 후에"</label></li>
+      <li><label><input type="checkbox" id="c7"> 어르신 대상 AI 결제·예약 승인 안내 (네이버·카카오 에이전트 출시 대비)</label></li></ul></div>
+    <div class="week xmas"><div class="w"><b>성탄 주간</b><span>12.21 – 12.27</span></div><ul>
+      <li><label><input type="checkbox" id="c8"> 홀로 지내는 성도 대면 심방·전화</label></li>
+      <li><label><input type="checkbox" id="c9"> 성탄 영상·이미지에 AI 활용 시 표기</label></li></ul></div>
+    <div class="week"><div class="w"><b>송구영신</b><span>12.28 – 12.31</span></div><ul>
+      <li><label><input type="checkbox" id="c10"> 2027 목회계획에 AI 지침·성도 교육 일정 포함</label></li>
+      <li><label><input type="checkbox" id="c11"> 겨울 수련회 'AI와 신앙' 세션 준비</label></li></ul></div>
+  </div>
+</section>
+
+<section id="sermon">
+  <div class="eyebrow">Advent Preaching</div>
+  <h2>대림절 설교와 연결하기</h2>
+  <p class="sub">AI 이야기를 강단의 중심에 두기보다, 성도들이 이미 겪는 현실을 본문으로 비추는 예화로 쓰는 방식을 권합니다.</p>
+  <div class="sermon">
+    <div class="box"><span class="ref">12.06 · 대림 2주 · 소망</span><b>무엇을 기다리는가</b><p>"초지능이 온다"는 기대와 불안 속에서, 우리가 기다리는 분은 누구인가. (사 40:1–11)</p></div>
+    <div class="box"><span class="ref">12.13 · 대림 3주 · 기쁨</span><b>들어 주시는 하나님</b><p>맞장구치는 AI와 달리 우리를 알고 부르시는 목자. (습 3:14–20)</p></div>
+    <div class="box"><span class="ref">12.20 · 대림 4주 · 사랑</span><b>"내가 주의 여종이오니"</b><p>효율이 아닌 순종과 자기 내어줌, 마리아의 선택. (눅 1:26–38)</p></div>
+    <div class="box"><span class="ref">12.25 · 성탄</span><b>말씀이 육신이 되어</b><p>정보가 아니라 함께 거하신 하나님. 임마누엘은 '대신'이 아니라 '함께'. (요 1:14)</p></div>
+  </div>
+</section>
+
+<section id="sources" class="sources">
+  <div class="eyebrow">Sources</div>
+  <h2>출처</h2>
+  <ol>
+    <li>BeevR, AI Model Releases November 2026 (11/24 갱신) — <a href="https://beevr.ai/blog/ai-model-releases-november-2026">beevr.ai</a></li>
+    <li>AI Week, AI news roundup November 2026 — <a href="https://joinaiweek.com/blog/ai-news-roundup-november-2026">joinaiweek.com</a></li>
+    <li>AI Week, This week in AI: agents get guardrails (11/28) — <a href="https://joinaiweek.com/blog/this-week-in-ai-agents-get-guardrails">joinaiweek.com</a></li>
+    <li>AISA, Latest AI News Week 47 — <a href="https://aisa.to/blog/latest-ai-news-week-47-2026">aisa.to</a></li>
+    <li>Reuters, Anthropic to adopt waiting period (11/30) — <a href="http://mobile.reuters.com/business/anthropic-adopt-waiting-period-before-using-frontier-ai-improve-future-ai-models-2026-11-30/">reuters.com</a></li>
+    <li>Reuters, Nvidia CEO Jensen Huang resigns (11/12) — <a href="https://www.reuters.com/business/retail-consumer/nvidia-ceo-jensen-huang-step-down-big-blow-ai-boom-2026-11-12/">reuters.com</a></li>
+    <li>Britannica, What led up to Jensen Huang's resignation — <a href="https://www.britannica.com/question/What-led-up-to-Jensen-Huangs-resignation-as-NVIDIA-CEO">britannica.com</a></li>
+    <li>explainx, Amodei / Axios 보도 정리 — <a href="https://explainx.ai/blog/dario-amodei-pace-frontier-part-2-six-week-pretraining-delay-november-2026">explainx.ai</a></li>
+    <li>Forbes, Anthropic Is Winning The Enterprise AI Race (11/30) — <a href="https://www.forbes.com/sites/timkeary/2026/11/30/anthropic-is-winning-the-enterprise-ai-race-heres-why/">forbes.com</a></li>
+    <li>조선일보, 챗GPT 출시 4주년… 한국, AI 에이전트 이용 세계 3위 (11/30) — <a href="https://www.chosun.com/economy/tech_it/2026/11/30/DHTLCLQ7INBMDECHLMTCGJRWC4/">chosun.com</a></li>
+    <li>연합뉴스, 구글 AI 수장 "최근 성능 개선은 AI 스스로 이룬 것" (11/30) — <a href="https://www.yna.co.kr/view/AKR20261130023600009">yna.co.kr</a></li>
+    <li>네이버 프리미엄콘텐츠, AI에게 쇼핑을 어디까지 맡길 수 있을까 — <a href="https://contents.premium.naver.com/allaboutcommerce/story/contents/261129232405477lb">naver.com</a></li>
+    <li>News1, 카카오 "12월 광고 AI 에이전트 AI 크루 베타" — <a href="https://www.news1.kr/it-science/internet-platform/6343814">news1.kr</a></li>
+    <li>LLM Countdowns / AI Release Tracker (12월 출시 추정치) — <a href="https://waifuai.github.io/llm-countdowns/">waifuai.github.io</a>, <a href="https://aireleasetracker.com/expected">aireleasetracker.com</a></li>
+    <li>Barna, Pastors Say Churches Need AI Guidelines. Few Have Them. — <a href="https://www.barna.com/research/church-ai-guidelines/">barna.com</a></li>
+    <li>Barna, Practicing Christians are Adopting AI Rapidly — <a href="https://www.barna.com/research/christians-adopting-ai-rapidly/">barna.com</a></li>
+    <li>Aligned Church, 2026 Pastors &amp; AI Survey — <a href="https://aligned.church/pastors-and-ai">aligned.church</a></li>
+    <li>Christian Post, A third of Christians trust spiritual advice from AI — <a href="https://www.christianpost.com/news/a-third-of-christians-trust-spiritual-advice-from-ai.html">christianpost.com</a></li>
+    <li>목회데이터연구소 『한국교회 트렌드 2026』 관련 보도 — <a href="https://www.kidok.com/news/articleView.html?idxno=504292">기독신문</a>, <a href="https://www.kmib.co.kr/article/20260922500602">국민일보</a>, <a href="https://www.kristos.co.kr/news/articleView.html?idxno=152">크리스토스</a></li>
+  </ol>
+</section>
+
+<footer>2026년 11월 30일 웹 자료를 바탕으로 정리했습니다. 날짜·가격은 각 회사 발표에 따라 바뀔 수 있으며, '추정' 항목은 공식 일정이 아닙니다. 목회적 대비 방법과 설교 연결은 조사 결과를 토대로 한 제안입니다.</footer>
+</div>
+
+<script>
+(function(){
+  var KEY='ai-brief-checks';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  document.querySelectorAll('.week input[type=checkbox]').forEach(function(cb){
+    if(saved[cb.id]) cb.checked=true;
+    cb.addEventListener('change',function(){
+      saved[cb.id]=cb.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+    });
+  });
+})();
+</script>
+
+</body></html>
